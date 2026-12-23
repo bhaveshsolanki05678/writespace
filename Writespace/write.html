@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write Article - WriteSpace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>WriteSpace</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+    </header>
+
+    <div class="write-container">
+
+        <h2>Write Your Story</h2>
+        <p>Share your knowledge with the world.</p>
+        <form id="articleForm">
+
+    <input type="text"
+    id="articleTitle"
+    placeholder="Enter Article Title"
+    required>
+
+   <input type="text" id="authorName" placeholder="Author Name" readonly>
+    <textarea
+    id="articleContent"
+    placeholder="Write your article here..."
+    rows="12"
+    required></textarea>
+
+    <button type="submit">Publish Article</button>
+
+</form>
+
+        <script src="script.js"></script>
+
+    </div>
+
+</body>
+</html>
