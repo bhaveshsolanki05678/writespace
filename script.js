@@ -287,3 +287,34 @@ if (authorInput) {
 
 // Allow Logout link to call this function
 window.logoutUser = logoutUser;
+const resetForm = document.getElementById("resetForm");
+
+if (resetForm) {
+    resetForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("email")
+            .value.trim().toLowerCase();
+
+        const newPassword = document.getElementById("newPassword").value;
+
+        const users = JSON.parse(localStorage.getItem("users")) || [];
+
+        const user = users.find(u =>
+            u.email.toLowerCase() === email
+        );
+
+        if (!user) {
+            alert("Email not registered!");
+            return;
+        }
+
+        user.password = newPassword;
+
+        localStorage.setItem("users", JSON.stringify(users));
+
+        alert("Password Reset Successful!");
+
+        window.location.href = "login.html";
+    });
+}
